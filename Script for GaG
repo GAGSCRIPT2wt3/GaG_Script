@@ -1,0 +1,72 @@
+-- GAG_dark-scripts Dupe Pet Warning Loading Screen (by Sage for Eian)
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "GAG_DupeLoading"
+gui.ResetOnSpawn = false
+
+-- Main frame
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 420, 0, 220)
+frame.Position = UDim2.new(0.5, -210, 0.5, -110)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.BorderSizePixel = 0
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+
+-- Title
+local title = Instance.new("TextLabel", frame)
+title.Text = "GAG_dark-scripts Loader"
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 26
+
+-- Warning message
+local warning = Instance.new("TextLabel", frame)
+warning.Text = "⚠️ Duped Pet Detected in Account"
+warning.Size = UDim2.new(1, -20, 0, 40)
+warning.Position = UDim2.new(0, 10, 0, 50)
+warning.BackgroundTransparency = 1
+warning.TextColor3 = Color3.fromRGB(255, 85, 85)
+warning.Font = Enum.Font.GothamBold
+warning.TextSize = 20
+warning.TextWrapped = true
+
+-- Status message
+local status = Instance.new("TextLabel", frame)
+status.Text = "Verifying Inventory..."
+status.Size = UDim2.new(1, -20, 0, 30)
+status.Position = UDim2.new(0, 10, 0, 95)
+status.BackgroundTransparency = 1
+status.TextColor3 = Color3.fromRGB(200, 200, 200)
+status.Font = Enum.Font.Gotham
+status.TextSize = 18
+status.TextWrapped = true
+
+-- Loading bar background
+local loadingBG = Instance.new("Frame", frame)
+loadingBG.Size = UDim2.new(0.9, 0, 0, 10)
+loadingBG.Position = UDim2.new(0.05, 0, 0.8, 0)
+loadingBG.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+loadingBG.BorderSizePixel = 0
+Instance.new("UICorner", loadingBG).CornerRadius = UDim.new(0, 5)
+
+-- Loading bar fill
+local fill = Instance.new("Frame", loadingBG)
+fill.Size = UDim2.new(0, 0, 1, 0)
+fill.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+fill.BorderSizePixel = 0
+Instance.new("UICorner", fill).CornerRadius = UDim.new(0, 5)
+
+-- Tween animation to 100%
+local tweenService = game:GetService("TweenService")
+local tweenInfo = TweenInfo.new(6, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+local tween = tweenService:Create(fill, tweenInfo, {Size = UDim2.new(1, 0, 1, 0)})
+tween:Play()
+
+-- When 100%, freeze with fake rechecking message
+tween.Completed:Connect(function()
+	status.Text = "Please wait while we recheck your data..."
+	-- Keeps the screen stuck forever for delay purposes
+end)
